@@ -153,11 +153,69 @@
             border-bottom: none;
         }
 
-        .cert-tag {
+        /* Certifications */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 16px;
+        }
+
+        .cert-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+            padding: 20px 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background-color: #fff;
+            color: var(--text);
+            text-decoration: none;
+            transition: border-color 0.15s ease;
+        }
+
+        .cert-card:hover {
+            border-color: var(--text);
+        }
+
+        .cert-card:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .cert-badge {
+            width: 64px;
+            height: 72px;
+            margin-bottom: 6px;
+        }
+
+        .cert-name {
             font-family: monospace;
             font-weight: bold;
-            display: inline-block;
-            min-width: 80px;
+            font-size: 1.05rem;
+        }
+
+        .cert-full {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        .cert-verify {
+            margin-top: auto;
+            padding-top: 8px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: var(--accent);
+        }
+
+        .cert-card:hover .cert-verify {
+            text-decoration: underline;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cert-card { transition: none; }
         }
 
         footer {
@@ -228,10 +286,53 @@
 
     <section>
         <h2>Certifications</h2>
-        <ul class="simple-list">
-            <li><span class="cert-tag">[OSCP+]</span> Offensive Security Certified Professional</li>
-            <li><span class="cert-tag">[OSWP]</span> Offensive Security Wireless Professional</li>
-        </ul>
+        <div class="cert-grid">
+
+            <a class="cert-card" href="https://credentials.offsec.com/37444eda-dfea-49f2-b8c8-f5ea3564338d#acc.3Pjnf68o" target="_blank" rel="noopener">
+                <svg class="cert-badge" viewBox="0 0 64 72" role="img" aria-label="OSCP+ badge">
+                    <path d="M32 2 L60 12 V36 C60 54 47 65 32 70 C17 65 4 54 4 36 V12 Z" fill="#9f1d1d"/>
+                    <path d="M32 8 L54 16 V36 C54 50 44 59 32 63 C20 59 10 50 10 36 V16 Z" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+                    <text x="32" y="41" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="12" fill="#ffffff">OSCP+</text>
+                </svg>
+                <span class="cert-name">OSCP+</span>
+                <span class="cert-full">OffSec Certified Professional Plus</span>
+                <span class="cert-verify">Verify credential</span>
+            </a>
+
+            <a class="cert-card" href="https://credentials.offsec.com/9744230a-c5a7-4a5b-9879-9b854cabc25f#acc.45ugxeOP" target="_blank" rel="noopener">
+                <svg class="cert-badge" viewBox="0 0 64 72" role="img" aria-label="OSCP badge">
+                    <path d="M32 2 L60 12 V36 C60 54 47 65 32 70 C17 65 4 54 4 36 V12 Z" fill="#b4441a"/>
+                    <path d="M32 8 L54 16 V36 C54 50 44 59 32 63 C20 59 10 50 10 36 V16 Z" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+                    <text x="32" y="41" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="13" fill="#ffffff">OSCP</text>
+                </svg>
+                <span class="cert-name">OSCP</span>
+                <span class="cert-full">OffSec Certified Professional</span>
+                <span class="cert-verify">Verify credential</span>
+            </a>
+
+            <a class="cert-card" href="https://credentials.offsec.com/c91b76bd-814f-47a3-ab27-8dc6e58e977a#acc.p4QfNU3G" target="_blank" rel="noopener">
+                <svg class="cert-badge" viewBox="0 0 64 72" role="img" aria-label="OSED badge">
+                    <path d="M32 2 L60 12 V36 C60 54 47 65 32 70 C17 65 4 54 4 36 V12 Z" fill="#3730a3"/>
+                    <path d="M32 8 L54 16 V36 C54 50 44 59 32 63 C20 59 10 50 10 36 V16 Z" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+                    <text x="32" y="41" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="13" fill="#ffffff">OSED</text>
+                </svg>
+                <span class="cert-name">OSED</span>
+                <span class="cert-full">OffSec Exploit Developer</span>
+                <span class="cert-verify">Verify credential</span>
+            </a>
+
+            <a class="cert-card" href="https://credentials.offsec.com/47a38259-6cca-4c59-a066-6dd650ed1f85#acc.XNTxIvPm" target="_blank" rel="noopener">
+                <svg class="cert-badge" viewBox="0 0 64 72" role="img" aria-label="OSWP badge">
+                    <path d="M32 2 L60 12 V36 C60 54 47 65 32 70 C17 65 4 54 4 36 V12 Z" fill="#0f6b63"/>
+                    <path d="M32 8 L54 16 V36 C54 50 44 59 32 63 C20 59 10 50 10 36 V16 Z" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+                    <text x="32" y="41" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="13" fill="#ffffff">OSWP</text>
+                </svg>
+                <span class="cert-name">OSWP</span>
+                <span class="cert-full">OffSec Wireless Professional</span>
+                <span class="cert-verify">Verify credential</span>
+            </a>
+
+        </div>
     </section>
 
     <section>
