@@ -250,7 +250,23 @@
     <section>
         <h2>Vulnerabilities &amp; Disclosures</h2>
 
-        <!-- CVE 2: Libvirt (NEW) -->
+        <!-- CVE 3: Apple macOS CUPS (NEW) -->
+        <div class="cve-card">
+            <div class="cve-header">
+                <span class="cve-id">CVE-2026-132556</span>
+                <span class="cve-status">Medium</span>
+            </div>
+            <div class="cve-target">Apple macOS CUPS (rastertolabel Raster Filter)</div>
+            <div class="cve-desc">
+                Heap buffer overflow in the macOS CUPS label-printer filter <code>rastertolabel</code>. The filter trusts the unvalidated <code>cupsBytesPerLine</code> raster header field in a 32-bit size calculation, so <code>malloc(2 * cupsBytesPerLine + 1)</code> wraps to a 1-byte allocation that the ZPL hex encoder then overflows. Fixed in macOS Golden Gate 27.3.
+            </div>
+            <div class="cve-meta">
+                <a href="https://surajhacx.github.io/hacx/cve-2026-132556.html" target="_blank" style="font-weight: 600; color: #111;">[Read Full Writeup]</a> |
+                Ref: <a href="https://support.apple.com/en-us/150143" target="_blank">Apple Security Advisory</a>
+            </div>
+        </div>
+
+        <!-- CVE 2: Libvirt -->
         <div class="cve-card">
             <div class="cve-header">
                 <span class="cve-id">CVE-2026-77159</span>
